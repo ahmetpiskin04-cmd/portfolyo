@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Jarvis: Sesli Ev Asistanı | Ahmet Eren Pişkin</title>
+  <meta name="description" content="Boş bir Android telefonu merkez sunucu yapıp evi ve bilgisayarı Türkçe sesle yöneten asistan. Uyandırma kelimesi cihazda tanınır. Node.js, Java, Vosk, Gemini.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Jarvis: Sesli Ev Asistanı | Ahmet Eren Pişkin">
+  <meta property="og:description" content="Türkçe sesle ev ve bilgisayar kontrolü: telefon hub'ı, Windows ajanı ve Android uygulaması.">
+  <meta name="theme-color" content="#ff4d12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="detail" id="top">
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__logo">AHMET EREN PİŞKİN</a>
+      <nav class="nav__links" aria-label="Ana menü">
+        <a href="index.html#projeler">← Tüm projeler</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section dhero">
+      <div class="container">
+        <p class="eyebrow">Proje · Yapay Zekâ / Ev Otomasyonu / Android</p>
+        <h1 class="dhero__title">Jarvis</h1>
+        <p class="dhero__lead">Evdeki boş bir Android telefonu merkez sunucu yapıp evi ve bilgisayarı Türkçe sesle yöneten kişisel asistan. "Jarvis" diyerek uyandırılıyor, komutu anlıyor, gerekirse yapay zekâya soruyor ve cevabı sesli okuyor. Üç parçadan oluşuyor: telefondaki hub, Windows ajanı ve Android uygulaması.</p>
+        <ul class="chips dhero__chips" lang="en">
+          <li>Node.js</li><li>Java (Android)</li><li>Vosk</li><li>Gemini API</li><li>C# (Windows)</li>
+        </ul>
+        <div class="dhero__actions">
+          <a class="pill pill--dark" data-link="jarvisGithub" target="_blank" rel="noopener">Kaynak kodu (GitHub)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--gray">
+      <div class="container">
+        <p class="eyebrow">Arayüz</p>
+        <h2 class="section__title">Ekran görüntüleri</h2>
+        <p class="dnote">Masaüstü ve telefon görünümü. Görüntülerdeki durum kutuları o anki bağlantı durumunu gösteriyor.</p>
+
+        <figure class="shot">
+          <img src="img/jarvis-masaustu.png" alt="Jarvis masaüstü arayüzü: ortada halka animasyonu, solda bilgisayar ve bağlantı durumu, sağda son komutlar" loading="lazy">
+          <figcaption><strong>Masaüstü.</strong> Ortadaki halka dinleme ve konuşma durumuna göre canlanıyor. Solda bilgisayar ve bağlantı durumu, sağda son komutlar var; altta yazıyla komut verilebiliyor.</figcaption>
+        </figure>
+
+        <figure class="shot shot--narrow">
+          <img src="img/jarvis-telefon.png" alt="Jarvis telefon arayüzü: halka animasyonu, bilgisayar ve bağlantı kutuları, komut satırı" loading="lazy">
+          <figcaption><strong>Telefon.</strong> Aynı arayüz Android uygulamasında WebView içinde çalışıyor.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Mimari</p>
+        <h2 class="section__title">Üç parça, bir asistan</h2>
+
+        <ol class="flow flow--3">
+          <li><strong>Android uygulaması</strong><span>"Jarvis" uyandırma kelimesini cihazda, internetsiz dinler (Vosk). Komutu hub'a yollar, cevabı okur, telefon işlerini yapar.</span></li>
+          <li><strong>Hub</strong><span>Yedek telefonda çalışan, bağımlılıksız Node.js sunucusu. Komutu anlar, gerekirse yapay zekâya sorar, sesi üretir.</span></li>
+          <li><strong>Windows ajanı</strong><span>Bilgisayarda uygulama açar/kapatır, ses, ekran, kilit ve sistem bilgisini yönetir. Her isteği gizli anahtarla doğrular.</span></li>
+        </ol>
+        <p class="dnote">Yapay zekâ sırası: önce öğrenilmiş cevaplar ve hızlı kurallar, sonra NVIDIA/Gemini modelleri, en sonda kural yedeği. İnternet ya da hub yokken temel komutlar telefonda yerel olarak çalışıyor.</p>
+      </div>
+    </section>
+
+    <section class="section section--gray">
+      <div class="container">
+        <p class="eyebrow">Süreç</p>
+        <h2 class="section__title">Karşılaştığım zorluklar</h2>
+
+        <div class="cases">
+          <article class="case">
+            <h3>Yanlış uyanma</h3>
+            <p>Sürekli dinleyen bir asistan, ortamdaki benzer sesleri "Jarvis" sanabiliyor. Tuzak kelimeler, güven puanı, en az 0,3 saniyelik kelime süresi ve ortam gürültüsü eşiği ekleyerek bunu azalttım. Müzik çalarken de uyanabilmesi için kısmi sonuçları iki kez doğruluyor.</p>
+          </article>
+          <article class="case">
+            <h3>Pil</h3>
+            <p>Arka planda sürekli dinleyen bir uygulama pili hızla bitirir. Gizliyken web zamanlayıcıları duruyor, hub'ın PC yoklaması aktifken 3 saniyede bir, boştayken 20 saniyede bir yapılıyor, uyarı yoklaması 150 saniyede bir.</p>
+          </article>
+          <article class="case">
+            <h3>Yapay zekâ kotaları ve kesintiler</h3>
+            <p>Ücretsiz yapay zekâ servisleri kota dolunca ya da yoğunlukta hata veriyor. Bu yüzden tek bir modele bağlanmak yerine bir model zinciri ve en sonda yerel kural yedeği kullanıyorum; asistan yapay zekâ kapalıyken de temel komutlara cevap veriyor.</p>
+          </article>
+          <article class="case">
+            <h3>Birden çok ses kaynağı</h3>
+            <p>Konuşma için EVREN, Edge, Piper ve telefonun kendi sesi arasında bir yedek zinciri var. Saat ve sayılar Türkçe okunuyor; ayarlarda internet kesilirse de konuşabilmek için çevrimdışı bir ses paketi var.</p>
+          </article>
+          <article class="case">
+            <h3>Güvenlik tasarımı</h3>
+            <p>Hub PIN ister, başarısız denemeler IP başına sınırlanır; misafir PIN'inin yalnızca kısıtlı komutlara izni var. Ajan her isteği gizli anahtarla (zamanlamaya karşı korumalı karşılaştırma) ve istenirse IP listesiyle doğruluyor. Kabuk kullanılmıyor, tehlikeli programlar yasak listesinde. Gizli anahtarlar proje klasörü dışında tutuluyor.</p>
+          </article>
+          <article class="case">
+            <h3>Dürüst durum</h3>
+            <p>Bu bir tek kullanıcılı, ev ağı için yazılmış hobi projesi; internete açık çalıştırılmak üzere tasarlanmadı. Hangi özelliklerin cihazda doğrulandığı ve hangilerinin henüz doğrulanmadığı depodaki <code>DENENECEKLER.md</code> dosyasında listeli.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="container">
+        <p class="eyebrow eyebrow--light">Diğer projeler</p>
+        <h2 class="contact__title">Devamı <span class="hl">ana sayfada.</span></h2>
+        <div class="contact__links">
+          <a class="pill pill--accent" href="index.html#projeler">Tüm projeler</a>
+          <a class="pill pill--dark pill--sm" href="index.html#iletisim">İletişim</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <span>© 2026 Ahmet Eren Pişkin</span>
+      <nav class="footer__links" aria-label="Alt bilgi">
+        <a href="index.html">Ana sayfa</a>
+        <a href="#top" class="footer__top">Yukarı çık ↑</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

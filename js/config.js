@@ -7,6 +7,7 @@ window.SITE_CONFIG = {
   dilimPlay: "https://play.google.com/store/apps/details?id=com.ahmetpiskin.kaloriapp",
   posGithub: "",    posDemo: "",
   sinavGithub: "https://github.com/ahmetpiskin04-cmd/sinav-simulatoru",
+  jarvisGithub: "https://github.com/ahmetpiskin04-cmd/controller",
   telemetrGithub: "https://github.com/ahmetpiskin04-cmd/telemetr",
   ekstreGithub: "https://github.com/ahmetpiskin04-cmd/ekstre-avukati"
 };

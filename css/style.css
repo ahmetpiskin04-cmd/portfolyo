@@ -248,3 +248,7 @@ h1, h2, h3 { font-family: var(--display); text-transform: uppercase; font-weight
 .proj__links { flex-wrap: wrap; }
 .dnote--wide { max-width: 760px; margin-top: 18px; }
 .focus__no { color: #c2370a; }
+
+.flow--3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .flow--3 { grid-template-columns: 1fr; } }
+.shot--narrow { max-width: 420px; }
